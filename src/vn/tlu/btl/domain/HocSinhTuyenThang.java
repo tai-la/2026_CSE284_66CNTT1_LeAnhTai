@@ -1,3 +1,7 @@
+package vn.tlu.btl.domain;
+
+import static vn.tlu.btl.constants.HangSo.*;
+
 public class HocSinhTuyenThang extends HocSinh {
     private String giaiThuongQuocGia;
     private String chungChiQuocTe;
@@ -23,11 +27,16 @@ public class HocSinhTuyenThang extends HocSinh {
     public String getLoaiUuTien() { return loaiUuTien; }
     public void setLoaiUuTien(String loaiUuTien) { this.loaiUuTien = loaiUuTien; }
 
-    // Hợp lệ nếu có giải thưởng quốc gia hoặc chứng chỉ quốc tế
+    @Override
     public boolean xetTuyen() {
         boolean coGiaiThuong = giaiThuongQuocGia != null && !giaiThuongQuocGia.isEmpty();
         boolean coChungChi = chungChiQuocTe != null && !chungChiQuocTe.isEmpty();
         return coGiaiThuong || coChungChi;
+    }
+
+    @Override
+    public String xepLoai() {
+        return xetTuyen() ? XEP_LOAI_TUYEN_THANG : XEP_LOAI_KHONG_DU_DIEU_KIEN;
     }
 
     @Override
